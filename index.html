@@ -181,6 +181,22 @@ section[id]{scroll-margin-top:60px}
   .info div{grid-template-columns:100px 1fr;font-size:17px}
 }
 
+
+.apply{display:grid;gap:12px;margin-top:0}
+.apply input[type=text],.apply input[type=tel],.apply textarea{width:100%;font:inherit;font-size:16px;height:54px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:0}
+.apply textarea{height:104px;padding:14px 18px;resize:vertical}
+.apply input:focus,.apply textarea:focus{border-color:var(--orange)}
+.apply .agree{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);cursor:pointer}
+.apply .agree input{width:20px;height:20px;accent-color:var(--orange);flex:none}
+.apply button.btn{width:100%;border:0;cursor:pointer;font-family:inherit;height:60px;border-radius:999px;font-size:18px}
+.apply button.btn:disabled{opacity:.55;cursor:default}
+.apply .msg{font-size:15px;font-weight:700;min-height:0}
+.apply .msg.err{color:#d93025}
+.apply .msg.ok{color:var(--orange);font-size:17px}
+.box .or{display:grid;gap:12px;margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
+.box .or .btn{height:56px;font-size:17px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.box .or .btn:hover{border-color:var(--ink);background:#fff}
+
 /* ---------- 푸터 ---------- */
 .foot{background:#f0f0ee;padding:40px 0}
 .foot .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:0 24px}
@@ -206,7 +222,7 @@ section[id]{scroll-margin-top:60px}
     </nav>
     <div class="nr">
       <a class="ntel" data-cta="tel" data-pos="nav" data-tel-text href="#contact"></a>
-      <a class="nbtn" data-cta="contact" data-pos="nav" href="#contact">문의하기</a>
+      <a class="nbtn" data-cta="contact" data-pos="nav" href="#apply">문의하기</a>
     </div>
   </div>
 </header>
@@ -221,7 +237,7 @@ section[id]{scroll-margin-top:60px}
     <h1>분양에서 DB 뽑는 건<br>자신 있습니다.</h1>
     <p class="sub">80곳 넘는 분양 현장에서 상담 DB를 받았습니다.</p>
     <div class="acts">
-      <a class="btn" data-cta="contact" data-pos="hero" href="#contact">상담하기</a>
+      <a class="btn" data-cta="contact" data-pos="hero" href="#apply">상담하기</a>
       <a class="tel" data-cta="tel" data-pos="hero" data-tel-text href="#contact"></a>
     </div>
   </div>
@@ -334,10 +350,21 @@ section[id]{scroll-margin-top:60px}
         <div><span>전화</span><b data-tel-text></b></div>
       </div>
     </div>
-    <div class="box">
-      <a class="btn" data-cta="tel" data-pos="contact" href="#contact">전화로 상담</a>
-      <a class="alt" data-cta="kakao" data-pos="contact" target="_blank" rel="noopener" href="#contact">카카오톡 상담</a>
-      <a class="alt" data-cta="sms" data-pos="contact" href="#contact">문자 상담</a>
+    <div class="box" id="apply">
+      <form class="apply" id="applyForm" novalidate>
+        <input type="text" name="name" placeholder="이름" autocomplete="name" aria-label="이름" required>
+        <input type="tel" name="tel" placeholder="연락처" inputmode="numeric" autocomplete="tel" aria-label="연락처" required>
+        <input type="text" name="area" placeholder="현장 지역" aria-label="현장 지역">
+        <textarea name="memo" placeholder="문의 내용 (선택)" aria-label="문의 내용"></textarea>
+        <label class="agree"><input type="checkbox" name="agree" required>개인정보 수집·이용에 동의합니다</label>
+        <button class="btn" type="submit">상담 신청</button>
+        <p class="msg" id="applyMsg" role="status"></p>
+      </form>
+      <div class="or">
+        <a class="btn" data-cta="tel" data-pos="contact" href="#contact">전화로 상담</a>
+        <a class="alt" data-cta="kakao" data-pos="contact" target="_blank" rel="noopener" href="#contact">카카오톡 상담</a>
+        <a class="alt" data-cta="sms" data-pos="contact" href="#contact">문자 상담</a>
+      </div>
     </div>
   </div>
 </section>
@@ -380,6 +407,32 @@ document.querySelectorAll('[data-cta]').forEach(function(el){
     });
   });
 });
+
+var FORM = { URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfzXa00Du__F6WYkBpzHlNo3S-jcp6eUIGqS79mzl6k2zw0tg/formResponse', E: { name: 'entry.849256657', tel: 'entry.552244478', area: 'entry.324123896', memo: 'entry.346990589' } };
+(function(){
+  var f = document.getElementById('applyForm'), m = document.getElementById('applyMsg');
+  if (!f) return;
+  var sent = false;
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (sent) return;
+    m.className = 'msg err';
+    var name = f.name.value.trim(), tel = f.tel.value.replace(/[^0-9]/g, '');
+    if (!name) { m.textContent = '이름을 입력해 주세요.'; f.name.focus(); return; }
+    if (tel.length < 9 || tel.length > 11) { m.textContent = '연락처를 숫자 9~11자리로 입력해 주세요.'; f.tel.focus(); return; }
+    if (!f.agree.checked) { m.textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
+    var b = f.querySelector('button'); b.disabled = true; sent = true;
+    var fd = new FormData();
+    fd.append(FORM.E.name, name); fd.append(FORM.E.tel, tel);
+    fd.append(FORM.E.area, f.area.value.trim()); fd.append(FORM.E.memo, f.memo.value.trim());
+    fetch(FORM.URL, { method: 'POST', mode: 'no-cors', body: fd }).then(function(){
+      m.className = 'msg ok'; m.textContent = '신청이 접수됐습니다. 곧 연락드리겠습니다.';
+      window.dataLayer.push({ event: 'lead_submit', brand: SITE.NAME });
+    }).catch(function(){
+      sent = false; b.disabled = false; m.className = 'msg err'; m.textContent = '전송에 실패했습니다. 잠시 뒤 다시 시도해 주세요.';
+    });
+  });
+})();
 </script>
 </body>
 </html>
