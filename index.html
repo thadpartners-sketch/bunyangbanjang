@@ -130,12 +130,15 @@ section[id]{scroll-margin-top:60px}
 .rec .head p{color:#a9a9ae}
 .cards{display:grid;gap:20px}
 .card{background:#2e2e32;border-radius:12px;overflow:hidden}
-.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .card .tx{padding:22px 24px 28px}
 .card small{display:block;font-size:14px;color:var(--orange);font-weight:700}
 .card b{display:block;margin-top:6px;font-size:20px;font-weight:700;letter-spacing:-.02em}
 .card .v{margin-top:18px;font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;font-feature-settings:"tnum"}
 .card .v i{font-style:normal;font-size:.42em;margin-left:3px;color:#c9ced8}
+.adrow{display:flex;gap:14px;overflow-x:auto;margin-top:36px;padding-bottom:10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.adrow img{flex:0 0 auto;height:300px;width:auto;aspect-ratio:9/16;border-radius:10px;scroll-snap-align:start;background:#2e2e32}
+@media(min-width:900px){.adrow{gap:18px;overflow-x:visible}.adrow img{flex:1 1 0;min-width:0;height:auto;width:100%}}
 @media(min-width:900px){
   .cards{grid-template-columns:repeat(3,1fr);gap:28px}
 }
@@ -286,10 +289,11 @@ section[id]{scroll-margin-top:60px}
       <h2>현장에서 쌓은 상담 DB</h2>
     </div>
     <div class="cards">
-      <article class="card"><img src="img/case-1.jpg" width="720" height="540" loading="lazy" alt="야간 모델하우스와 아파트 단지"><div class="tx"><small>광역시권</small><b>임대형 현장</b><p class="v">448<i>건</i></p></div></article>
-      <article class="card"><img src="img/case-2.jpg" width="720" height="540" loading="lazy" alt="고층 창가의 안전모와 무전기"><div class="tx"><small>수도권</small><b>아파트 현장</b><p class="v">165<i>건</i></p></div></article>
-      <article class="card"><img src="img/case-3.jpg" width="720" height="540" loading="lazy" alt="야간 공사 현장의 크레인"><div class="tx"><small>수도권</small><b>아파트 현장</b><p class="v">259<i>건</i></p></div></article>
+      <article class="card"><img src="img/case-1.jpg" width="720" height="540" loading="lazy" alt="실제 집행한 분양 광고 소재(교통 호재 지도)"><div class="tx"><small>광역시권</small><b>임대형 아파트 분양</b><p class="v">448<i>건</i></p></div></article>
+      <article class="card"><img src="img/case-2.jpg" width="720" height="540" loading="lazy" alt="실제 집행한 분양 광고 소재(입지 문구)"><div class="tx"><small>수도권</small><b>아파트 분양</b><p class="v">165<i>건</i></p></div></article>
+      <article class="card"><img src="img/case-3.jpg" width="720" height="540" loading="lazy" alt="실제 집행한 분양 광고 소재(미래가치 문구)"><div class="tx"><small>수도권</small><b>아파트 분양</b><p class="v">259<i>건</i></p></div></article>
     </div>
+    <div class="adrow"><img src="img/ad-1.jpg" width="360" height="640" loading="lazy" alt="실제 집행한 분양 광고 소재 1"><img src="img/ad-2.jpg" width="360" height="640" loading="lazy" alt="실제 집행한 분양 광고 소재 2"><img src="img/ad-3.jpg" width="360" height="640" loading="lazy" alt="실제 집행한 분양 광고 소재 3"><img src="img/ad-4.jpg" width="360" height="640" loading="lazy" alt="실제 집행한 분양 광고 소재 4"><img src="img/ad-5.jpg" width="360" height="640" loading="lazy" alt="실제 집행한 분양 광고 소재 5"><img src="img/ad-6.jpg" width="360" height="640" loading="lazy" alt="실제 집행한 분양 광고 소재 6"><img src="img/ad-7.jpg" width="360" height="640" loading="lazy" alt="실제 집행한 분양 광고 소재 7"><img src="img/ad-8.jpg" width="360" height="640" loading="lazy" alt="실제 집행한 분양 광고 소재 8"></div>
   </div>
 </section>
 
