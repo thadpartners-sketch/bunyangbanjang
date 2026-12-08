@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분양반장 | 분양 DB 광고</title>
+<meta name="description" content="분양에서 DB 뽑는 건 자신 있습니다. 분양반장.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#0b0d12;
+  --night:#070b16;
+  --paper:#f5f2ec;
+  --line:#d9d4c9;
+  --orange:#f97316;
+  --mute:#6b6a66;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;
+  color:var(--ink);background:#fff;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.5;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ---------- 첫 화면 ---------- */
+.hero{
+  position:relative;background:var(--night);color:#fff;
+  min-height:100svh;display:flex;flex-direction:column;
+}
+.hero-img{display:block;width:100%;height:auto;aspect-ratio:390/304;object-fit:cover}
+.mark{
+  position:absolute;top:0;left:0;right:0;z-index:2;padding:22px 24px;
+  font-weight:800;font-size:18px;letter-spacing:-.01em;
+}
+.hero-body{flex:1;padding:36px 24px 44px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{
+  font-size:clamp(34px,10.2vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.035em;
+}
+.hero .sub{margin-top:16px;font-size:16px;color:#c9ced8;font-weight:400}
+.hero .acts{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--orange);color:#fff;font-weight:700;font-size:17px;
+  height:56px;padding:0 34px;border-radius:2px;letter-spacing:-.01em;
+}
+.btn:hover{background:#ea6a0a}
+.tel{font-weight:700;font-size:20px;letter-spacing:.01em;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px}
+
+@media(min-width:900px){
+  .hero{display:block;height:100svh;min-height:640px;max-height:1000px}
+  .hero-img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:62% 50%}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(7,11,22,.92) 0%,rgba(7,11,22,.72) 34%,rgba(7,11,22,0) 62%);
+  }
+  .mark{padding:34px 56px;font-size:20px;z-index:3}
+  .hero-body{
+    position:absolute;z-index:3;left:0;top:0;bottom:0;width:min(640px,52%);
+    padding:0 0 0 56px;justify-content:center;
+  }
+  .hero h1{font-size:60px}
+  .hero .sub{font-size:19px;margin-top:22px}
+  .hero .acts{margin-top:40px}
+}
+
+/* ---------- 숫자 ---------- */
+.num{background:#fff;padding:96px 0 88px}
+.num .lead{font-size:18px;font-weight:600;color:var(--ink)}
+.num .big{
+  margin-top:8px;font-weight:800;color:var(--orange);
+  font-size:clamp(88px,30vw,176px);line-height:1;letter-spacing:-.05em;
+  font-feature-settings:"tnum";
+}
+.num .big small{font-size:.32em;color:var(--ink);letter-spacing:-.02em;margin-left:.1em}
+.num .note{margin-top:36px;max-width:640px;font-size:13px;line-height:1.7;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+@media(min-width:900px){
+  .num{padding:150px 0 130px}
+  .num .wrap{padding:0 56px}
+  .num .lead{font-size:22px}
+}
+
+/* ---------- 진행 ---------- */
+.how{background:var(--paper);padding:88px 0}
+.how h2{font-size:clamp(28px,7.5vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.steps{list-style:none;margin-top:44px;border-top:2px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:4px 8px;padding:24px 0;border-bottom:1px solid var(--line)}
+.steps .n{font-size:28px;font-weight:800;line-height:1.2;color:var(--ink);grid-row:span 2}
+.steps b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.steps p{font-size:15px;color:var(--mute)}
+@media(min-width:900px){
+  .how{padding:140px 0}
+  .how .wrap{padding:0 56px;display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}
+  .steps{margin-top:6px}
+  .steps li{grid-template-columns:90px 1fr;padding:34px 0}
+  .steps .n{font-size:44px}
+  .steps b{font-size:24px}
+  .steps p{font-size:16px}
+}
+
+/* ---------- 연락 ---------- */
+.contact{background:var(--night);color:#fff;padding:96px 0 40px}
+.contact h2{font-size:clamp(30px,8.4vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.22}
+.contact .acts{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+.contact .tel{font-size:24px}
+.contact .alt{font-size:15px;color:#c9ced8;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
+.contact .legal{margin-top:80px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;line-height:1.7;color:#8b919d}
+@media(min-width:900px){
+  .contact{padding:140px 0 48px}
+  .contact .wrap{padding:0 56px}
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/icon-512.png">
+</head>
+<body>
+
+<main>
+<section class="hero" id="top">
+  <a class="mark" href="#top">분양반장</a>
+  <picture>
+    <source media="(min-width:900px)" srcset="img/hero-1440.png">
+    <img class="hero-img" src="../img/hero-390.png" width="390" height="304" alt="야간 분양 현장의 크레인과 안전모, 무전기, 도면">
+  </picture>
+  <div class="hero-body">
+    <h1>분양에서 DB 뽑는 건<br>자신 있습니다.</h1>
+    <p class="sub">80곳 넘는 분양 현장에서 상담 DB를 받았습니다.</p>
+    <div class="acts">
+      <a class="btn" data-cta="contact" data-pos="hero" href="#contact">상담하기</a>
+      <a class="tel" data-cta="tel" data-pos="hero" data-tel-text href="#contact"></a>
+    </div>
+  </div>
+</section>
+
+<section class="num" id="result">
+  <div class="wrap">
+    <p class="lead">올해 받은 상담 DB</p>
+    <p class="big">5,370<small>건</small></p>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>반장은<br>이렇게 일합니다.</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><b>현장 상담</b><p>위치, 상품, 목표 DB부터 듣습니다.</p></li>
+      <li><span class="n">2</span><b>제작과 집행</b><p>현장에 맞는 소재로 광고를 돌립니다.</p></li>
+      <li><span class="n">3</span><b>공유와 조정</b><p>DB 수량을 보며 잘 되는 쪽에 모읍니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>현장과 목표 DB만<br>들려주세요.</h2>
+    <div class="acts">
+      <a class="btn" data-cta="tel" data-pos="contact" href="#contact" >전화로 상담</a>
+      <a class="alt" data-cta="kakao" data-pos="contact" target="_blank" rel="noopener" href="#contact">카카오톡 상담</a>
+      <a class="alt" data-cta="sms" data-pos="contact" href="#contact">문자 상담</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const SITE = {
+  NAME: '분양반장',
+  TEL: '01091032542',
+  TEL_TEXT: '010-9103-2542',
+  SMS_TEL: '01091032542',
+  SMS_PREFILL: '[분양반장] 상담 문의\n현장명/지역: \n문의 내용: ',
+  KAKAO: 'https://pf.kakao.com/_xaxnjgn'
+};
+document.querySelectorAll('[data-cta="tel"]').forEach(function(a){ a.href = 'tel:' + SITE.TEL; });
+document.querySelectorAll('[data-cta="sms"]').forEach(function(a){
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  a.href = 'sms:' + SITE.SMS_TEL + (ios ? '&body=' : '?body=') + encodeURIComponent(SITE.SMS_PREFILL);
+});
+document.querySelectorAll('[data-cta="kakao"]').forEach(function(a){
+  a.href = SITE.KAKAO;
+});
+document.querySelectorAll('[data-tel-text]').forEach(function(el){ el.textContent = SITE.TEL_TEXT; });
+
+window.dataLayer = window.dataLayer || [];
+document.querySelectorAll('[data-cta]').forEach(function(el){
+  el.addEventListener('click', function(){
+    window.dataLayer.push({
+      event: 'cta_click', brand: SITE.NAME,
+      cta_type: el.getAttribute('data-cta'), cta_pos: el.getAttribute('data-pos') || 'nav',
+      cta_href: (el.getAttribute('href') || '').split(/[?&:]/)[0]
+    });
+  });
+});
+</script>
+</body>
+</html>
