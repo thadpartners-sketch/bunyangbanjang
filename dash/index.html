@@ -274,7 +274,7 @@ html.emb,html.emb body{overflow:hidden}
 <div class="tx-shell">
   <aside class="tx-side" id="side">
     <div class="tx-brand"><span class="tx-logo">THAD<i>.</i></span><div style="min-width:0;border-left:1px solid var(--tx-line);padding-left:10px"><b data-draw="hname">—</b><small>메타 광고 성과판</small></div></div>
-    <p class="tx-sec">메뉴</p>
+    <p class="tx-sec">메뉴<span class="bb-try" aria-hidden="true">눌러보세요</span></p>
     <nav class="tx-nav" id="tabs" role="tablist" aria-label="메뉴">
       <button type="button" role="tab" data-tab="period" class="on" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>기간별 광고 성과<small>한눈에 보기 · 상품별 · 소재별</small></span></button>
       <button type="button" role="tab" data-tab="trend" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M4 16l5-6 4 3 7-8"/></svg><span>주별·월별 광고 성과<small>흐름 그래프 · 표</small></span></button>
@@ -364,7 +364,7 @@ html.emb,html.emb body{overflow:hidden}
             <div class="chart" data-draw="ovChart" data-source="daily_product"></div>
           </div>
           <div class="tx-card" id="topCard">
-            <div class="tx-card-h"><div><h3>전환이 많은 소재 상위 6개</h3><p>고른 기간 기준, 전환수가 많은 순서입니다.</p></div></div>
+            <div class="tx-card-h"><div><h3>전환이 많은 소재 상위 6개</h3></div></div>
             <div class="tw" data-source="daily_ad ads">
               <table id="topTable" style="min-width:400px">
                 <thead><tr><th>#</th><th>소재 · 상품 · 상태</th><th class="n">광고비(원)</th><th class="n">전환</th><th class="n">전환당<br>비용(원)</th></tr></thead>
@@ -375,11 +375,11 @@ html.emb,html.emb body{overflow:hidden}
         </div>
 
         <div class="tx-card bb-mix" id="mixCard">
-          <div class="tx-card-h"><div><h3>캠페인별 광고비·양식 리드</h3><p>고른 기간 기준입니다. 도넛은 광고비 비중, 막대는 양식 리드 수입니다.</p></div></div>
+          <div class="tx-card-h"><div><h3>캠페인별 광고비·양식 리드</h3></div></div>
           <div class="bb-mixw" data-draw="mixChart"></div>
         </div>
         <div class="tx-card" id="prodCard">
-          <div class="tx-card-h"><div><h3>상품별 성과</h3><p>고른 기간 기준, 광고비가 큰 순서입니다.</p></div></div>
+          <div class="tx-card-h"><div><h3>상품별 성과</h3></div></div>
           <div class="tw">
             <table id="prodTable" style="min-width:640px">
               <thead><tr><th>상품</th><th class="n">지출(원)</th><th class="n">노출</th><th class="n">클릭</th><th class="n">CTR</th><th class="n">CPC(원)</th><th class="n">전환수</th><th class="n">전환단가(원)</th></tr></thead>
@@ -388,7 +388,7 @@ html.emb,html.emb body{overflow:hidden}
           </div>
         </div>
         <div class="tx-card" id="adCard">
-          <div class="tx-card-h"><div><h3>소재별 성과 (지출 상위 30개)</h3><p>CTR은 클릭÷노출, CPC는 지출÷클릭입니다. 합계는 소재별 숫자를 더한 뒤 다시 계산합니다.</p></div></div>
+          <div class="tx-card-h"><div><h3>소재별 성과</h3></div></div>
           <div class="tw">
             <table id="adTable" data-source="ads" data-row-key="ad_id" style="min-width:720px">
               <thead><tr><th data-field="ad_name">소재</th><th data-field="product">상품</th><th class="n">지출(원)</th><th class="n">노출</th><th class="n">클릭</th><th class="n">CTR</th><th class="n">CPC(원)</th><th class="n">전환수</th><th class="n">전환단가(원)</th></tr></thead>
@@ -912,9 +912,9 @@ dash.draw('prodRows', (tb) => {
   const rows = g.ds[1].filter((r) => r.date >= S.from && r.date <= S.to);
   if (!rows.length) { msgRow(tb, 8, '이 기간에 집행 기록이 없습니다.'); return; }
   const by = d3.group(rows, (r) => r.product);
-  const list = Array.from(by, ([k, v]) => ({k, t: tot(v)})).sort((a, b) => b.t.spend - a.t.spend);
+  const list = Array.from(by, ([k, v]) => ({k, t: tot(v), v})).sort((a, b) => b.t.spend - a.t.spend).slice(0, 2);
   tb.replaceChildren();
-  addRow(tb, [{t: '합계'}], tot(rows), 'tot');
+  addRow(tb, [{t: '합계'}], tot(list.flatMap((x) => x.v)), 'tot');
   list.forEach((x) => addRow(tb, [{t: x.k, c: 'nm', title: x.k}], x.t));
 });
 dash.draw('adRows', (tb) => {
@@ -925,10 +925,10 @@ dash.draw('adRows', (tb) => {
   const rows = g.ds[1].filter((r) => r.date >= S.from && r.date <= S.to);
   if (!rows.length) { msgRow(tb, 9, '이 기간에 소재별 기록이 없습니다.'); return; }
   const by = d3.group(rows, (r) => r.ad_id);
-  const list = Array.from(by, ([k, v]) => ({k, t: tot(v), p: v[0].product})).sort((a, b) => b.t.spend - a.t.spend);
+  const list = Array.from(by, ([k, v]) => ({k, t: tot(v), p: v[0].product, v})).sort((a, b) => b.t.spend - a.t.spend).slice(0, 4);
   tb.replaceChildren();
-  addRow(tb, [{t: '합계(전체 소재)'}, {t: ''}], tot(rows), 'tot');
-  list.slice(0, 30).forEach((x) => {
+  addRow(tb, [{t: '합계'}, {t: ''}], tot(list.flatMap((x) => x.v)), 'tot');
+  list.forEach((x) => {
     const a = info.get(x.k);
     const name = a ? a.ad_name : x.k;
     addRow(tb, [{t: name, c: 'nm', title: name}, {t: a ? a.product : x.p}], x.t, '', x.k);
@@ -1533,6 +1533,26 @@ window.addEventListener('resize', () => { setTimeout(() => { Object.keys(JNAMES)
   .bb-mixw{grid-template-columns:1fr;gap:18px}
   .bb-donut{margin:0 auto;width:180px;height:180px}.bb-donut svg{width:180px;height:180px}
 }
+/* 메뉴 눌러보기 안내: 반짝 지나가는 빛 + 작은 알림 (한 번 누르면 꺼짐) */
+.tx-sec{position:relative;display:flex;align-items:center;gap:8px}
+.bb-try{display:inline-block;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,#2c66f5,#1747d1);color:#fff;font-size:11px;font-weight:700;letter-spacing:0;line-height:1.3;box-shadow:0 6px 14px -6px rgba(31,94,255,.7);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+html.bb-tried .bb-try{opacity:0;transform:scale(.8)}
+.tx-nav button{position:relative;overflow:hidden}
+.tx-nav button::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transform:translateX(-110%);background:linear-gradient(105deg,transparent 25%,rgba(44,102,245,.10) 38%,rgba(44,102,245,.26) 48%,rgba(255,255,255,.9) 50%,rgba(44,102,245,.26) 52%,rgba(44,102,245,.10) 62%,transparent 75%)}
+@keyframes bbShim{0%{transform:translateX(-110%);opacity:1}38%{transform:translateX(110%);opacity:1}39%,100%{transform:translateX(110%);opacity:0}}
+@keyframes bbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+html.bbm:not(.bb-tried) .tx-nav button:not(.on)::after{animation:bbShim 3s ease-in-out infinite}
+html.bbm:not(.bb-tried) .tx-nav button:nth-child(2)::after{animation-delay:.35s}
+html.bbm:not(.bb-tried) .tx-nav button:nth-child(3)::after{animation-delay:.7s}
+html.bbm:not(.bb-tried) .tx-nav button:nth-child(4)::after{animation-delay:1.05s}
+html.bbm:not(.bb-tried) .bb-try{animation:bbPulse 1.6s ease-in-out infinite}
+@media (max-width:860px){
+  .tx-side .tx-sec{display:block!important;position:absolute;top:auto;bottom:-6px;right:14px;padding:0;margin:0;font-size:0;letter-spacing:0;z-index:7;pointer-events:none}
+  .tx-side .tx-sec .bb-try{font-size:11px}
+  .tx-shell>.tx-side{margin-bottom:12px}
+  html.emb .tx-shell>.tx-side{margin-bottom:3px}
+}
+html.emb .tx-side{overflow:visible}
 /* 페이지 안에 넣었을 때: 바깥 창 틀 없이 한 섹션처럼 */
 @media (max-width:860px){
   .tx-nav.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
@@ -1605,6 +1625,9 @@ html.bbm .bb-rv:not(.in) .bb-list .tr i{transform:scaleX(0)}
   if (tb) new MutationObserver(function () { if (!q) q = requestAnimationFrame(redraw); }).observe(tb, {childList: true});
   redraw();
 
+  try { if (sessionStorage.getItem('bbTried')) de.classList.add('bb-tried'); } catch (e) {}
+  var tabs = document.getElementById('tabs');
+  if (tabs) tabs.addEventListener('click', function (e) { if (e.target.closest('button')) { de.classList.add('bb-tried'); try { sessionStorage.setItem('bbTried', '1'); } catch (x) {} } });
   var scrollers = function () { return [].slice.call(document.querySelectorAll('.tx-nav, .tx .tw')); };
   var mark = function (el) { el.classList.toggle('more', el.scrollWidth - el.clientWidth - el.scrollLeft > 2); };
   var markAll = function () { scrollers().forEach(mark); };
