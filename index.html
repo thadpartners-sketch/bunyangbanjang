@@ -202,6 +202,11 @@ section[id]{scroll-margin-top:60px}
 .cwrap{display:grid;gap:36px}
 .contact h2{font-size:clamp(28px,7.6vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.24}
 .contact .sub{margin-top:14px;font-size:16px;color:var(--mute)}
+.pdl{display:inline-flex;align-items:center;gap:12px;margin-top:26px;min-height:56px;padding:0 26px 0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;letter-spacing:-.01em;box-shadow:0 10px 24px -12px rgba(11,13,18,.5);transition:transform .2s ease,background .2s ease;-webkit-tap-highlight-color:transparent}
+.pdl:hover{background:#1f2430;transform:translateY(-1px)}
+.pdl svg{flex:none;width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pdl span{display:flex;align-items:baseline;gap:8px}
+.pdl small{font-size:13px;font-weight:600;color:#c9ced8}
 .box{background:#fff;border-radius:16px;padding:28px 24px;display:grid;gap:12px;align-content:start}
 .box .btn{height:60px;border-radius:999px;font-size:18px}
 .box .alt{display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:16px}
@@ -928,6 +933,7 @@ html.m #why .pv.rv.in{transform:none}
     <div>
       <h2>현장과 목표 DB만<br>들려주세요.</h2>
       <p class="sub">반장이 바로 판 짜드립니다.</p>
+      <a class="pdl" data-proposal="contact" href="files/bunyangbanjang_proposal.pdf" download="분양반장_분양DB광고_제안서.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>제안서 받기<small>PDF · 6쪽</small></span></a>
     </div>
     <div class="box" id="apply">
       <form class="apply" id="applyForm" novalidate>
@@ -952,7 +958,7 @@ html.m #why .pv.rv.in{transform:none}
 <footer class="foot">
   <div class="in">
     <b>분양반장</b>
-    <nav><a href="#service">서비스</a><a href="#result">실적</a><a href="#how">진행 방식</a><a href="#contact">문의</a></nav>
+    <nav><a href="#service">서비스</a><a href="#result">실적</a><a href="#how">진행 방식</a><a href="#contact">문의</a><a data-proposal="footer" href="files/bunyangbanjang_proposal.pdf" download="분양반장_분양DB광고_제안서.pdf">제안서(PDF)</a></nav>
     <p class="biz"><span class="bn">티에이치애드(THAD)</span><span>대표 전준혁 · 사업자등록번호 325-17-02720</span><span>경기도 의정부시 문화로 6 (고산동, 한강듀클래스의정부고산) A동 1021호</span></p>
   </div>
 </footer>
@@ -985,6 +991,10 @@ document.querySelectorAll('[data-cta]').forEach(function(el){
       cta_href: (el.getAttribute('href') || '').split(/[?&:]/)[0]
     });
   });
+});
+
+document.querySelectorAll('[data-proposal]').forEach(function(el){
+  el.addEventListener('click', function(){ window.dataLayer.push({ event: 'proposal_download', brand: SITE.NAME, file: 'bunyangbanjang_proposal.pdf', cta_pos: el.getAttribute('data-proposal') }); });
 });
 
 var FORM = { URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfzXa00Du__F6WYkBpzHlNo3S-jcp6eUIGqS79mzl6k2zw0tg/formResponse', E: { name: 'entry.849256657', tel: 'entry.552244478', area: 'entry.324123896', memo: 'entry.346990589' } };
