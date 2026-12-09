@@ -1488,6 +1488,7 @@ var FORM = { URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfzXa00Du__F6WYkBpzH
     fetch(FORM.URL, { method: 'POST', mode: 'no-cors', body: fd }).then(function(){
       m.className = 'msg ok'; m.textContent = '신청이 접수됐습니다. 곧 연락드리겠습니다.';
       window.dataLayer.push({ event: 'lead_submit', brand: SITE.NAME });
+      setTimeout(function(){ location.href = '/complete/'; }, 400);
     }).catch(function(){
       sent = false; b.disabled = false; m.className = 'msg err'; m.textContent = '전송에 실패했습니다. 잠시 뒤 다시 시도해 주세요.';
     });
