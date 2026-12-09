@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://bunyangbanjang.com/sitemap.xml
+
+#DaumWebMasterTool:923b354878db21d4404e0b0dec688404be5cb52b9124bfd2021a60f2d4654ad0:4uCzzLUqxujtcV2gmf/uxw==
