@@ -203,7 +203,81 @@ section[id]{scroll-margin-top:60px}
 .foot b{font-weight:800;font-size:18px}
 .foot nav{display:flex;gap:22px;font-size:14px;color:var(--mute)}
 .foot p{width:100%;padding-top:16px;border-top:1px solid #dcdcd8;font-size:14px;color:var(--mute)}
+
+/* ---------- 모션 (움직임만 추가, 글·숫자·이미지는 그대로) ---------- */
+.pbar{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;z-index:70;pointer-events:none;will-change:transform}
+.hero picture{display:block;overflow:hidden}
+@media(max-width:899px){.hero-body{position:relative;z-index:3}}
+.hchart{position:absolute;z-index:1;pointer-events:none;left:0;bottom:0;width:100%;height:150px;opacity:.5;
+  -webkit-mask-image:linear-gradient(0deg,#000 40%,transparent);mask-image:linear-gradient(0deg,#000 40%,transparent)}
+.hchart *{vector-effect:non-scaling-stroke}
+.hc-grid path{stroke:rgba(255,255,255,.1);stroke-width:1;fill:none}
+.hc-bars rect{fill:rgba(255,255,255,.08);transform-box:fill-box;transform-origin:50% 100%}
+.hc-line{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.hc-dot{fill:var(--orange);transform-box:fill-box;transform-origin:center}
+.hero .btn{position:relative}
+.hero .btn::after{content:"";position:absolute;inset:0;border:2px solid var(--orange);border-radius:inherit;opacity:0;pointer-events:none}
+.card img,.card{backface-visibility:hidden}
+.card img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.btn,.nbtn{transition:transform .25s ease,background-color .2s}
+.proc .n{transition:transform .5s cubic-bezier(.2,.7,.2,1),background-color .4s,border-color .4s,color .4s}
+.proc li::after{content:"";position:absolute;left:21px;top:44px;bottom:4px;width:1px;background:var(--orange);transform:scaleY(0);transform-origin:50% 0;transition:transform .8s ease}
+.proc li:last-child::after{display:none}
+@media(min-width:900px){
+  .hchart{width:60%;height:46%;opacity:.6;-webkit-mask-image:linear-gradient(0deg,#000 50%,transparent);mask-image:linear-gradient(0deg,#000 50%,transparent)}
+  .hero picture{position:absolute;inset:0}
+  #how .wrap{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+  #how .head{position:sticky;top:140px;text-align:left;margin-bottom:0}
+  #how .proc{max-width:none;margin:0;width:100%}
+  #how .proc li{padding-bottom:64px}
+  #how .proc li:last-child{padding-bottom:0}
+}
+@media(hover:hover){
+  .card:hover img{transform:scale(1.07)}
+  .btn:hover,.nbtn:hover{transform:translateY(-2px)}
+  .why div,.s4 div{transition:transform .35s ease}
+  .why div:hover{transform:translateY(-4px)}
+}
+
+html.m .pbar{display:block}
+html.m .hero-img{scale:1.1;animation:kb 26s ease-in-out infinite alternate;will-change:scale,translate}
+@keyframes kb{to{scale:1.2}}
+html.m .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+html.m .hero h1 .ln>span{display:block;transform:translateY(105%);animation:lnup .9s cubic-bezier(.2,.8,.2,1) forwards}
+html.m .hero h1 .ln:nth-child(1)>span{animation-delay:.15s}
+html.m .hero h1 .ln:nth-child(2)>span{animation-delay:.38s}
+@keyframes lnup{to{transform:none}}
+html.m .hero .sub,html.m .hero .acts{opacity:0;transform:translateY(18px);animation:fup .8s cubic-bezier(.2,.8,.2,1) forwards}
+html.m .hero .sub{animation-delay:.7s}
+html.m .hero .acts{animation-delay:.9s}
+@keyframes fup{to{opacity:1;transform:none}}
+html.m .hero .btn::after{animation:ring 1.4s ease-out 1.8s 1 both}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.28,1.5)}}
+html.m .hc-bars rect{transform:scaleY(0);animation:bar 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.6s + var(--i)*.09s)}
+@keyframes bar{to{transform:scaleY(1)}}
+html.m .hc-line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.4,.1,.2,1) .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+html.m .hc-dot{opacity:0;animation:dot .5s ease 3.4s forwards,dotp 2.4s ease-in-out 3.9s infinite}
+@keyframes dot{to{opacity:1}}
+@keyframes dotp{50%{transform:scale(1.7);opacity:.55}}
+
+html.m .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+html.m .rv.in{opacity:1;transform:none}
+html.m .proc li{opacity:.4;transition:opacity .5s}
+html.m .proc li.on{opacity:1}
+html.m .proc li.on .n{background:var(--orange);border-color:var(--orange);color:#fff}
+html.m .proc li.cur .n{transform:scale(1.14)}
+html.m .proc li.on::after{transform:scaleY(1)}
+.faq details>p{overflow:hidden}
+.faq summary::after{transition:transform .3s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pbar{display:none}
+  .hc-line{stroke-dasharray:none}
+}
 </style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("m")</script>
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
 <link rel="apple-touch-icon" href="img/icon-512.png">
@@ -233,8 +307,14 @@ section[id]{scroll-margin-top:60px}
     <source media="(min-width:900px)" srcset="img/hero-1440.png">
     <img class="hero-img" src="img/hero-390.png" width="390" height="304" alt="회의실에서 광고 성과 화면을 확인하는 마케팅 팀">
   </picture>
+  <svg class="hchart" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <g class="hc-grid"><path d="M0 60H600M0 120H600M0 180H600"/></g>
+    <g class="hc-bars"><rect style="--i:0" x="40" y="170" width="34" height="70"/><rect style="--i:1" x="110" y="150" width="34" height="90"/><rect style="--i:2" x="180" y="158" width="34" height="82"/><rect style="--i:3" x="250" y="124" width="34" height="116"/><rect style="--i:4" x="320" y="108" width="34" height="132"/><rect style="--i:5" x="390" y="116" width="34" height="124"/><rect style="--i:6" x="460" y="78" width="34" height="162"/><rect style="--i:7" x="530" y="52" width="34" height="188"/></g>
+    <path class="hc-line" pathLength="1" d="M10 200 C70 180 90 190 130 160 S200 150 230 128 S300 110 340 96 S410 104 470 66 S540 40 590 22"/>
+    <circle class="hc-dot" cx="590" cy="22" r="6"/>
+  </svg>
   <div class="hero-body">
-    <h1>분양에서 DB 뽑는 건<br>자신 있습니다.</h1>
+    <h1><span class="ln"><span>분양에서 DB 뽑는 건</span></span><span class="ln"><span>자신 있습니다.</span></span></h1>
     <p class="sub">80곳 넘는 분양 현장에서 상담 DB를 받았습니다.</p>
     <div class="acts">
       <a class="btn" data-cta="contact" data-pos="hero" href="#apply">상담하기</a>
@@ -430,6 +510,85 @@ var FORM = { URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfzXa00Du__F6WYkBpzH
       window.dataLayer.push({ event: 'lead_submit', brand: SITE.NAME });
     }).catch(function(){
       sent = false; b.disabled = false; m.className = 'msg err'; m.textContent = '전송에 실패했습니다. 잠시 뒤 다시 시도해 주세요.';
+    });
+  });
+})();
+</script>
+
+<script>
+/* 모션 (글·숫자는 그대로, 움직임만) */
+(function(){
+  var root=document.documentElement;
+  if(!root.classList.contains('m')||!('IntersectionObserver' in window)) return;
+  var $=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  // 스크롤 진행 막대 + 첫 화면 사진 시차 + 진행 방식 단계
+  var bar=document.createElement('div'); bar.className='pbar'; bar.setAttribute('aria-hidden','true'); document.body.appendChild(bar);
+  var heroImg=document.querySelector('.hero-img'), hero=document.querySelector('.hero');
+  var steps=$('.proc li'), ticking=false;
+  function frame(){
+    ticking=false;
+    var y=window.pageYOffset, h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+    if(heroImg&&hero){var hh=hero.offsetHeight; if(y<hh+80){heroImg.style.translate='0 '+Math.min(y*.12,hh*.06)+'px';}}
+    var mark=window.innerHeight*.58, cur=-1;
+    steps.forEach(function(li,i){var on=li.getBoundingClientRect().top<mark; li.classList.toggle('on',on); if(on)cur=i;});
+    steps.forEach(function(li,i){li.classList.toggle('cur',i===cur);});
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); frame();
+
+  // 등장 (순서대로 떠오름)
+  var groups=['.head>*','.stats>div','.s4>div','.tbl>div','.cards>.card','.why>div','.faq>details','.info>div','.cwrap>div'];
+  var targets=[];
+  groups.forEach(function(g){
+    var parents=[];
+    $(g).forEach(function(el){
+      var p=el.parentNode, k=parents.indexOf(p); if(k<0){parents.push(p);k=parents.length-1;}
+      var n=$(g).filter(function(x){return x.parentNode===p;}).indexOf(el);
+      el.classList.add('rv'); el.style.setProperty('--d',Math.min(n,6)); targets.push(el);
+    });
+  });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  targets.forEach(function(el){io.observe(el);});
+
+  // 숫자 올라가기 (페이지에 있는 숫자만)
+  function ease(t){return 1-Math.pow(1-t,3);}
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return; cio.unobserve(e.target);
+      var tn=e.target._tn, end=e.target._end, t0=null;
+      function step(t){
+        if(t0===null)t0=t; var p=Math.min(1,(t-t0)/1500);
+        tn.nodeValue=Math.round(end*ease(p)).toLocaleString('en-US');
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  },{threshold:.6});
+  $('.stats b,.card .v').forEach(function(el){
+    var tn=el.firstChild; if(!tn||tn.nodeType!==3) return;
+    var end=parseInt(tn.nodeValue.replace(/,/g,''),10); if(isNaN(end)) return;
+    el._tn=tn; el._end=end; tn.nodeValue='0'; cio.observe(el);
+  });
+
+  // 자주 묻는 질문 부드럽게 열고 닫기
+  $('.faq details').forEach(function(d){
+    var s=d.querySelector('summary'), p=d.querySelector('p'), busy=null;
+    s.addEventListener('click',function(ev){
+      ev.preventDefault(); if(!p||!p.animate) {d.open=!d.open;return;}
+      if(busy){busy.cancel();busy=null;}
+      if(!d.open){
+        d.open=true; var hh=p.offsetHeight;
+        busy=p.animate([{height:'0px',opacity:0,paddingBottom:'0px'},{height:hh+'px',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
+        busy.onfinish=function(){busy=null;};
+      }else{
+        var hh2=p.offsetHeight;
+        busy=p.animate([{height:hh2+'px',opacity:1},{height:'0px',opacity:0,paddingBottom:'0px'}],{duration:300,easing:'ease'});
+        busy.onfinish=function(){d.open=false;busy=null;};
+      }
     });
   });
 })();
