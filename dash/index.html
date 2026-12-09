@@ -1547,8 +1547,11 @@ html.bbm:not(.bb-tried) .tx-nav button:nth-child(3)::after{animation-delay:.7s}
 html.bbm:not(.bb-tried) .tx-nav button:nth-child(4)::after{animation-delay:1.05s}
 html.bbm:not(.bb-tried) .bb-try{animation:bbPulse 1.6s ease-in-out infinite}
 @media (max-width:860px){
-  .tx-side .tx-sec{display:block!important;position:absolute;top:auto;bottom:-6px;right:14px;padding:0;margin:0;font-size:0;letter-spacing:0;z-index:7;pointer-events:none}
+  .tx-side .tx-sec{display:block!important;position:absolute;top:-9px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);padding:0;margin:0;font-size:0;letter-spacing:0;z-index:7;pointer-events:none}
   .tx-side .tx-sec .bb-try{font-size:11px}
+  .tx-shell>.tx-side{overflow:visible;top:12px}
+  .tx-shell{padding-top:12px}
+  html.emb .tx-shell{padding-top:12px}
   .tx-shell>.tx-side{margin-bottom:12px}
   html.emb .tx-shell>.tx-side{margin-bottom:3px}
 }
