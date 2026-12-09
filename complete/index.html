@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* GTM: paste the container ID between the quotes (GTM-XXXXXXX). Empty = nothing loads. */(function(w,d,s,l,i){w[l]=w[l]||[];if(!i)return;w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#070b16">
@@ -36,5 +37,15 @@ p{margin-top:16px;font-size:16px;line-height:1.7;color:#c8d3ee;text-wrap:pretty}
   <p>남겨 주신 연락처로 곧 연락드리겠습니다.<br>더 빨리 이야기 나누고 싶으시면<br>카카오톡으로 말씀 주셔도 됩니다.</p>
   <div class="acts"><a class="btn" href="/">첫 화면으로</a><a class="btn kk" href="https://pf.kakao.com/_xaxnjgn" target="_blank" rel="noopener">카카오톡 상담</a></div>
 </main>
+<script>
+/* Conversion: only when arriving from a successful submit (flag is read once and removed) */
+(function(){
+  var raw=null; try{ raw=sessionStorage.getItem('by_lead'); }catch(e){}
+  if(!raw) return;
+  try{ sessionStorage.removeItem('by_lead'); }catch(e){}
+  window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({ event:'lead_submit', brand:'분양반장', form_name:'apply', lead_source:'homepage' });
+})();
+</script>
 </body>
 </html>
