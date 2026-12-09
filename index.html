@@ -1136,6 +1136,33 @@ html.m .s4run.st .s4>div.rv.on .si path{stroke-dashoffset:0}
   #service .media .mg li small{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#service .media .mg li,#service .media .mg li::after,#service .media .bd{transition:none}}
+/* --- 네이버 공식 대행사 BAT 파트너사 협약 (운영 매체 바로 아래) --- */
+.nvp{position:relative;overflow:hidden;background:var(--night);color:#fff;padding:88px 0 92px;isolation:isolate}
+.nvp::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 82% 0%,rgba(44,102,245,.30),rgba(44,102,245,0) 70%),radial-gradient(40% 60% at 6% 100%,rgba(44,102,245,.14),rgba(44,102,245,0) 70%)}
+.nvp::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(70% 80% at 50% 50%,#000 20%,transparent 85%);mask-image:radial-gradient(70% 80% at 50% 50%,#000 20%,transparent 85%)}
+.nvp .wrap{position:relative}
+.nvp-eb{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#aab3c5;margin:0 0 28px}
+.nvp-eb i{position:relative;display:block;width:8px;height:8px;border-radius:50%;background:#03c75a;flex:none}
+.nvp-eb i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(3,199,90,.55);opacity:0}
+.nvp h2{font-size:clamp(30px,8.4vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1.14;color:#fff;margin:0;text-wrap:balance;word-break:keep-all}
+.nvp h2 b{display:block;font-weight:800}
+.nvp h2 .lo{color:transparent;background:linear-gradient(100deg,#fff 10%,var(--accent-l) 90%);-webkit-background-clip:text;background-clip:text}
+.nvp-ln{position:relative;height:1px;margin:44px 0 28px;background:rgba(255,255,255,.14);overflow:hidden}
+.nvp-ln::after{content:"";position:absolute;top:0;left:0;height:100%;width:34%;background:linear-gradient(90deg,rgba(107,151,255,0),var(--accent-l),rgba(107,151,255,0));transform:translateX(-100%)}
+.nvp-md{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;list-style:none}.nvp-md li{padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:clamp(14px,3.9vw,17px);font-weight:600;letter-spacing:-.01em;color:#fff;white-space:nowrap}@media(max-width:400px){.nvp-md{gap:8px}.nvp-md li{padding:8px 14px}}
+.nvp-sub{margin:0;font-size:clamp(15px,4.2vw,20px);font-weight:500;letter-spacing:-.02em;line-height:1.6;color:#c4cbd8;word-break:keep-all}
+@media(min-width:900px){
+  .nvp{padding:124px 0 128px}
+  .nvp-eb{margin-bottom:36px;font-size:14px}
+  .nvp-ln{margin:56px 0 32px}
+}
+html.m .nvp-eb i::after{animation:nvping 2.8s ease-out infinite}
+html.m .nvp.in .nvp-ln::after,html.m .nvp .in.nvp-ln::after{animation:nvsweep 2.2s cubic-bezier(.65,0,.35,1) .5s 1 forwards}
+html.m .nvp h2 b{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+html.m .nvp h2 b+b{transition-delay:.12s}
+html.m .nvp h2.in b{opacity:1;transform:none}
+@keyframes nvping{0%{transform:scale(.6);opacity:.9}70%,100%{transform:scale(2.4);opacity:0}}
+@keyframes nvsweep{to{transform:translateX(300%)}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("m")</script>
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -1305,6 +1332,16 @@ html.m .s4run.st .s4>div.rv.on .si path{stroke-dashoffset:0}
         <figcaption><b>DB 접수</b> 즉석양식·랜딩 폼</figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section class="nvp" id="naver-partner" aria-label="네이버 공식 대행사 BAT 파트너사 협약 체결">
+  <div class="wrap">
+    <p class="nvp-eb rv"><i aria-hidden="true"></i>Partnership</p>
+    <h2 class="rv" style="--d:1"><b>네이버 공식 대행사 BAT</b><b><span class="lo">파트너사 협약 체결</span></b></h2>
+    <div class="nvp-ln rv" style="--d:2" aria-hidden="true"></div>
+    <ul class="nvp-md rv" style="--d:3" aria-label="협약 매체"><li>네이버 전체</li><li>토스</li><li>당근</li><li>카카오</li></ul>
+    <p class="nvp-sub rv" style="--d:4">네 매체 광고를 BAT 파트너 협약으로 운영합니다.</p>
   </div>
 </section>
 
@@ -1607,7 +1644,7 @@ var FORM = { URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfzXa00Du__F6WYkBpzH
 
   // 등장 (순서대로)
   var t=0; $('.mg li').forEach(function(li){li.style.setProperty('--t',t++);});
-  var groups=['.head>*','.stats>div','.s4>div','.mg,.mright','.cards>.card','#why .pv','.faq>details','.cwrap>div'];
+  var groups=['.head>*','.stats>div','.s4>div','.mg,.mright','.cards>.card','#why .pv','.faq>details','.cwrap>div','.nvp .wrap>*'];
   var targets=[];
   groups.forEach(function(g){
     var all=$(g);
