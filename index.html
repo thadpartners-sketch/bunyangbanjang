@@ -718,6 +718,44 @@ html.m .card.in .cv .sweep{animation:swp 4s ease-in-out 1.4s infinite}
 #why{overflow-x:clip}
 html.m #why .pv.rv{transform:perspective(1400px) rotateX(12deg) translateY(24px) scale(.92)}
 html.m #why .pv.rv.in{transform:none}
+/* CEO #1902: 서비스 01~04 — 스크롤 따라 한 단계씩 크게 보이는 무대 (THAD 'What changes'와 같은 방식). JS가 .st를 붙일 때만, 움직임 줄이기면 원래 목록 */
+.s4dots{display:none}
+.s4run.st{position:relative;height:340vh}
+.s4run.st .s4stk{position:sticky;top:68px;height:calc(100vh - 68px);display:flex;flex-direction:column;justify-content:center}
+.s4run.st .head{margin-bottom:28px}
+.s4run.st .s4{display:block;height:380px;gap:0}
+html.m .s4run.st .s4>div.rv{position:absolute;left:0;right:0;top:0;display:grid;justify-items:center;text-align:center;align-content:start;padding:40px 0 0;border:0;opacity:0;transform:translateY(44px);transition:opacity .55s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:0s}
+html.m .s4run.st .s4>div.rv.on{opacity:1;transform:none;transition-delay:.08s}
+html.m .s4run.st .s4>div.rv.out{opacity:0;transform:translateY(-44px)}
+.s4run.st .s4>div .si{position:static;order:1;display:block;width:64px;height:64px;margin:0 0 18px;stroke-width:1.4}
+.s4run.st .s4>div em{order:2;font-size:64px;line-height:1;letter-spacing:-.04em}
+.s4run.st .s4>div::after{content:"";order:3;display:block;width:64px;height:3px;margin:18px 0 20px;background:var(--accent);transform:scaleX(0);transform-origin:50% 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1) .25s}
+.s4run.st .s4>div b{order:4;margin-top:0;font-size:44px;line-height:1.2;letter-spacing:-.04em}
+.s4run.st .s4>div p{order:5;margin-top:12px;font-size:20px;line-height:1.55}
+.s4run.st .s4>div em,.s4run.st .s4>div b,.s4run.st .s4>div p{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.s4run.st .s4>div b{transition-delay:.16s}.s4run.st .s4>div p{transition-delay:.28s}
+.s4run.st .s4>div.on em,.s4run.st .s4>div.on b,.s4run.st .s4>div.on p{opacity:1;transform:none}
+.s4run.st .s4>div.on::after{transform:none}
+html.m .s4run.st .s4>div.rv .si path{stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.4,.1,.2,1) .2s}
+html.m .s4run.st .s4>div.rv.on .si path{stroke-dashoffset:0}
+.s4run.st .s4dots{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.s4run.st .s4dots i{display:block;width:44px;height:3px;border-radius:2px;background:var(--line);transition:background .4s}
+.s4run.st .s4dots i.on{background:var(--accent)}
+@media(max-width:899px){
+  .s4run.st{height:300vh}
+  .s4run.st .s4stk{top:60px;height:calc(100vh - 60px);height:calc(100svh - 60px)}
+  .s4run.st .head{margin-bottom:18px}
+  .s4run.st .s4{height:330px}
+  html.m .s4run.st .s4>div.rv{padding-top:28px}
+  .s4run.st .s4>div .si{width:52px;height:52px;margin-bottom:14px}
+  .s4run.st .s4>div em{font-size:52px}
+  .s4run.st .s4>div::after{margin:14px 0 16px;width:52px}
+  .s4run.st .s4>div b{font-size:30px}
+  .s4run.st .s4>div p{font-size:17px}
+}
+/* CEO #1893: 모바일 읽기 진행 막대 (위 끝, 3px) */
+.mbar{display:none}
+@media(max-width:768px){.mbar{display:block;position:fixed;left:0;top:0;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:80;pointer-events:none;will-change:transform}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("m")</script>
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
@@ -803,6 +841,8 @@ html.m #why .pv.rv.in{transform:none}
 
 <section class="sec gray" id="service">
   <div class="wrap">
+    <div class="s4run">
+    <div class="s4stk">
     <div class="head">
       <span class="eyebrow">서비스</span>
       <h2>소재 제작부터 DB 접수까지<br>한 곳에서.</h2>
@@ -812,6 +852,9 @@ html.m #why .pv.rv.in{transform:none}
       <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3.5 4.5h17v15h-17zM3.5 8.5h17M7 12.5h6M7 16h10"/></svg><em>02</em><b>소재와 랜딩 제작</b><p>집행하시면 기본으로 만들어 드립니다.</p></div>
       <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M8.5 3.5h7v3h-7zM6.5 5H5v15.5h14V5h-1.5M8.5 13l2.6 2.6L16 10.5"/></svg><em>03</em><b>상담 DB 접수</b><p>이름과 연락처를 바로 받습니다.</p></div>
       <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 17.5l6-6 4 4 7.5-7.5M15 8h5.5v5.5M3 21h18"/></svg><em>04</em><b>성과 공유와 조정</b><p>반응을 보며 소재와 예산을 바로 바꿉니다.</p></div>
+    </div>
+    <div class="s4dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
     </div>
     <div class="media">
       <div class="mleft">
@@ -1093,6 +1136,33 @@ var FORM = { URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfzXa00Du__F6WYkBpzH
   },{threshold:.08});
   $('.hero,.mright,.kmap,.rec,.s4').forEach(function(el){vio.observe(el);});
 
+
+  // CEO #1893: 모바일 읽기 진행 막대 (움직임 줄이기와 상관없이 표시, transform만)
+  (function(){
+    var mb=document.createElement('div'); mb.className='mbar'; mb.setAttribute('aria-hidden','true'); document.body.appendChild(mb);
+    var mq=matchMedia('(max-width:768px)'), my=1, tk=false;
+    function ms(){ my=Math.max(1,document.documentElement.scrollHeight-window.innerHeight); rq(); }
+    function fr(){ tk=false; if(!mq.matches) return; mb.style.transform='scaleX('+Math.max(0,Math.min(1,window.pageYOffset/my))+')'; }
+    function rq(){ if(!tk){tk=true;requestAnimationFrame(fr);} }
+    addEventListener('scroll',rq,{passive:true}); addEventListener('resize',ms);
+    if('ResizeObserver' in window) new ResizeObserver(ms).observe(document.body); else addEventListener('load',ms);
+    ms();
+  })();
+
+  // CEO #1902: 서비스 01~04 무대 — 스크롤 위치로 단계만 바꿈 (스크롤은 막지 않음)
+  (function(){
+    var run=document.querySelector('.s4run'); if(!run||!M) return;
+    var steps=$('.s4>div',run), dots=$('.s4dots i',run), stk=run.querySelector('.s4stk'), cur=-1, tk=false;
+    if(steps.length!==4) return;
+    run.classList.add('st');
+    function set(i){ if(i===cur) return; cur=i;
+      steps.forEach(function(el,j){ el.classList.toggle('on',j===i); el.classList.toggle('out',j<i); el.classList.add('in'); });
+      dots.forEach(function(d,j){ d.classList.toggle('on',j<=i); }); }
+    function fr(){ tk=false; var r=run.getBoundingClientRect(), span=Math.max(1,r.height-stk.offsetHeight), p=Math.max(0,Math.min(1,-r.top/span));
+      set(Math.min(3,Math.floor(p*4))); }
+    function rq(){ if(!tk){tk=true;requestAnimationFrame(fr);} }
+    addEventListener('scroll',rq,{passive:true}); addEventListener('resize',rq); fr();
+  })();
   if(!M) return;
 
   // 첫 화면 알림 칩: 새 접수가 위에서 쌓임
