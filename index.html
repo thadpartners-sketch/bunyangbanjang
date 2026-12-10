@@ -263,7 +263,8 @@ section[id]{scroll-margin-top:60px}
 .foot .biz{font-size:13px;line-height:1.7;color:#5f5e5a;word-break:keep-all}
 .foot .biz span{display:block}
 .foot .biz .bn{font-weight:700;color:var(--ink)}
-.foot .biz a.bn{display:block;width:fit-content;text-underline-offset:3px}.foot .biz a.bn:hover,.foot .biz a.bn:focus-visible{text-decoration:underline}
+.foot .biz a.bn{display:block;width:fit-content;text-underline-offset:3px;position:relative}
+.foot .biz a.bn::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px}.foot .biz a.bn:hover,.foot .biz a.bn:focus-visible{text-decoration:underline}
 
 /* ---------- 모션 (움직임만 추가, 글·숫자·이미지는 그대로) ---------- */
 .pbar{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:70;pointer-events:none;will-change:transform}
@@ -1106,7 +1107,7 @@ html.m .s4run.st .s4>div.rv.on .si path{stroke-dashoffset:0}
 #service .media .mg li .bd{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:#f3f4f7;box-shadow:inset 0 0 0 1px rgba(11,13,18,.05);margin-bottom:10px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 #service .media .mg li svg,#service .media .mg li img{width:28px;height:28px;border-radius:7px;flex:none;transform:none}
 #service .media .mg li small{font-size:14px;font-weight:700;line-height:1.2;color:var(--ink);letter-spacing:-.015em}
-#service .media .mg li .tg{display:block;margin-top:5px;font-style:normal;font-size:11px;font-weight:600;line-height:1;color:#8a8984;letter-spacing:-.005em}
+#service .media .mg li .tg{display:block;margin-top:5px;font-style:normal;font-size:12px;font-weight:600;line-height:1;color:#8a8984;letter-spacing:-.005em}
 #service .media .mg.lead li{background:linear-gradient(160deg,rgba(44,102,245,.16),rgba(44,102,245,.05));border-color:rgba(44,102,245,.18)}
 #service .media .mg.lead li .bd{background:#eef3ff;box-shadow:inset 0 0 0 1px rgba(44,102,245,.12)}
 #service .media .mg.lead li .tg{color:var(--accent-t);background:rgba(44,102,245,.1);padding:4px 8px;border-radius:999px;margin-top:6px}
